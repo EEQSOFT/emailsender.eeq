@@ -45,14 +45,12 @@ $db->connect();
 
 $or = $rm->getRepository(OptionRepository::class);
 
-$stmt = $db->prepare("SHOW TABLES LIKE 'option'");
-$ok = $db->execute();
+$db->prepare("SHOW TABLES LIKE 'option'");
+$db->execute();
 
-foreach ($stmt as $array) {
-    break;
-}
+$exists = (bool) $db->fetchColumn();
 
-if ($ok && !empty($array)) {
+if ($exists) {
     $optionData = $or->getOptionData();
 } else {
     $optionData = array();
@@ -160,7 +158,7 @@ if ($options['installed']) {
 
             $db->execute();
 
-            $stmt = $db->prepare(
+            $db->prepare(
                 "SELECT COUNT(*)
                 FROM INFORMATION_SCHEMA.STATISTICS
                 WHERE table_schema = DATABASE()
@@ -168,9 +166,9 @@ if ($options['installed']) {
                     AND index_name = 'email_ip_added'"
             );
 
-            $stmt->execute();
+            $db->execute();
 
-            $exists = (bool) $stmt->fetchColumn();
+            $exists = (bool) $db->fetchColumn();
 
             if ($exists) {
                 $db->prepare(
@@ -186,7 +184,7 @@ if ($options['installed']) {
 
             $db->execute();
 
-            $stmt = $db->prepare(
+            $db->prepare(
                 "SELECT COUNT(*)
                 FROM INFORMATION_SCHEMA.STATISTICS
                 WHERE table_schema = DATABASE()
@@ -194,9 +192,9 @@ if ($options['installed']) {
                     AND index_name = 'email_date_added'"
             );
 
-            $stmt->execute();
+            $db->execute();
 
-            $exists = (bool) $stmt->fetchColumn();
+            $exists = (bool) $db->fetchColumn();
 
             if ($exists) {
                 $db->prepare(
@@ -221,7 +219,7 @@ if ($options['installed']) {
         if ($or->setOptionVersion('1.2.0')) {
             $optionData['option_version'] = '1.2.0';
 
-            $stmt = $db->prepare(
+            $db->prepare(
                 "SELECT COUNT(*)
                 FROM INFORMATION_SCHEMA.COLUMNS
                 WHERE table_schema = DATABASE()
@@ -229,9 +227,9 @@ if ($options['installed']) {
                     AND column_name = 'user_ip_loged'"
             );
 
-            $stmt->execute();
+            $db->execute();
 
-            $exists = (bool) $stmt->fetchColumn();
+            $exists = (bool) $db->fetchColumn();
 
             if ($exists) {
                 $db->prepare(
@@ -241,7 +239,7 @@ if ($options['installed']) {
                 )->execute();
             }
 
-            $stmt = $db->prepare(
+            $db->prepare(
                 "SELECT COUNT(*)
                 FROM INFORMATION_SCHEMA.COLUMNS
                 WHERE table_schema = DATABASE()
@@ -249,9 +247,9 @@ if ($options['installed']) {
                     AND column_name = 'user_date_loged'"
             );
 
-            $stmt->execute();
+            $db->execute();
 
-            $exists = (bool) $stmt->fetchColumn();
+            $exists = (bool) $db->fetchColumn();
 
             if ($exists) {
                 $db->prepare(
