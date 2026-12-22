@@ -13,6 +13,7 @@ $data = new Data();
 
 $_GET['action'] ??= 'main-page';
 
+$redirects = require(REDIRECTS_FILE);
 $options = require(OPTIONS_FILE);
 $appSettings = require(SETTINGS_FILE);
 $settings = array_key_exists($_GET['action'], $appSettings)
@@ -33,7 +34,9 @@ $settings['name'] ??= 'MainPage';
 switch ($settings['role']) {
     case 'user':
         if (($_SESSION['user'] ?? '') === '') {
-            header('Location: ' . $config->getUrl() . '/log-in');
+            header(
+                'Location: ' . $config->getUrl() . $redirects['login_page']
+            );
 
             exit;
         }
@@ -41,7 +44,9 @@ switch ($settings['role']) {
         break;
     case 'admin':
         if (($_SESSION['admin'] ?? false) === false) {
-            header('Location: ' . $config->getUrl() . '/log-in');
+            header(
+                'Location: ' . $config->getUrl() . $redirects['login_page']
+            );
 
             exit;
         }
@@ -82,7 +87,6 @@ switch ($settings['option']) {
         $controller = new $class();
 
         $array = $controller->$method(
-            $_SERVER,
             $data->prepareInput(
                 json_decode(file_get_contents('php://input'), true) ?? []
             )

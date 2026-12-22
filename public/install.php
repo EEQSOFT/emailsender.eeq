@@ -13,6 +13,7 @@ $db = new Database();
 $rm = new Manager($db);
 $cache = new Cache();
 
+$redirects = require(REDIRECTS_FILE);
 $options = require(OPTIONS_FILE);
 $database = require(DATABASE_FILE);
 
@@ -71,7 +72,7 @@ if ($options['installed']) {
 
     <script>
         setTimeout(function() {
-            window.location = '<?= $config->getUrl() ?>/log-in';
+            window.location = '<?= $config->getUrl() . $redirects['login_page'] ?>';
         }, 9000);
     </script>
 <?php
@@ -213,6 +214,55 @@ if ($options['installed']) {
         }
     }
 
+    if (
+        iv($optionData['option_version']) >= iv('1.1.0')
+        && iv($optionData['option_version']) < iv('1.2.0')
+    ) {
+        if ($or->setOptionVersion('1.2.0')) {
+            $optionData['option_version'] = '1.2.0';
+
+            $stmt = $db->prepare(
+                "SELECT COUNT(*)
+                FROM INFORMATION_SCHEMA.COLUMNS
+                WHERE table_schema = DATABASE()
+                    AND table_name = 'user'
+                    AND column_name = 'user_ip_loged'"
+            );
+
+            $stmt->execute();
+
+            $exists = (bool) $stmt->fetchColumn();
+
+            if ($exists) {
+                $db->prepare(
+                    "ALTER TABLE `user`
+                    CHANGE `user_ip_loged`
+                        `user_ip_logged` VARCHAR(15) NOT NULL DEFAULT ''"
+                )->execute();
+            }
+
+            $stmt = $db->prepare(
+                "SELECT COUNT(*)
+                FROM INFORMATION_SCHEMA.COLUMNS
+                WHERE table_schema = DATABASE()
+                    AND table_name = 'user'
+                    AND column_name = 'user_date_loged'"
+            );
+
+            $stmt->execute();
+
+            $exists = (bool) $stmt->fetchColumn();
+
+            if ($exists) {
+                $db->prepare(
+                    "ALTER TABLE `user`
+                    CHANGE `user_date_loged`
+                        `user_date_logged` DATETIME NOT NULL DEFAULT '1970-01-01 00:00:00'"
+                )->execute();
+            }
+        }
+    }
+
     $cache->cacheFile(
         OPTIONS_FILE,
         str_replace(
@@ -236,7 +286,7 @@ if ($options['installed']) {
 
         <script>
             setTimeout(function() {
-                window.location = '<?= $config->getUrl() ?>/register';
+                window.location = '<?= $config->getUrl() . $redirects['register_page'] ?>';
             }, 9000);
         </script>
 <?php
@@ -266,7 +316,7 @@ if ($options['installed']) {
 
     <script>
         setTimeout(function() {
-            window.location = '<?= $config->getUrl() ?>/log-in';
+            window.location = '<?= $config->getUrl() . $redirects['login_page'] ?>';
         }, 9000);
     </script>
 <?php
@@ -341,8 +391,8 @@ $db->prepare(
         `user_date_added` DATETIME NOT NULL DEFAULT '1970-01-01 00:00:00',
         `user_ip_updated` VARCHAR(15) NOT NULL DEFAULT '',
         `user_date_updated` DATETIME NOT NULL DEFAULT '1970-01-01 00:00:00',
-        `user_ip_loged` VARCHAR(15) NOT NULL DEFAULT '',
-        `user_date_loged` DATETIME NOT NULL DEFAULT '1970-01-01 00:00:00',
+        `user_ip_logged` VARCHAR(15) NOT NULL DEFAULT '',
+        `user_date_logged` DATETIME NOT NULL DEFAULT '1970-01-01 00:00:00',
         PRIMARY KEY (`user_id`),
         UNIQUE KEY `unique_login_canonical` (`user_login_canonical`),
         UNIQUE KEY `unique_email_canonical` (`user_email_canonical`),
@@ -359,8 +409,8 @@ $db->prepare(
     --  KEY `user_date_added` (`user_date_added`),
     --  KEY `user_ip_updated` (`user_ip_updated`),
     --  KEY `user_date_updated` (`user_date_updated`),
-    --  KEY `user_ip_loged` (`user_ip_loged`),
-    --  KEY `user_date_loged` (`user_date_loged`)
+    --  KEY `user_ip_logged` (`user_ip_logged`),
+    --  KEY `user_date_logged` (`user_date_logged`)
     ) ENGINE=InnoDB DEFAULT CHARSET=" . $database['db_names'] . ' COLLATE='
         . $database['db_collate']
 );
@@ -465,7 +515,7 @@ $cache->cacheFile(
 
 <script>
     setTimeout(function() {
-        window.location = '<?= $config->getUrl() ?>/register';
+        window.location = '<?= $config->getUrl() . $redirects['register_page'] ?>';
     }, 9000);
 </script>
 <?php

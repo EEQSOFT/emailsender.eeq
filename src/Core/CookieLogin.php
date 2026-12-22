@@ -35,7 +35,7 @@ class CookieLogin extends Controller
         if ($userData['user_active'] ?? false) {
             $result = $this->manager->prepare(
                 'UPDATE `user` u
-                SET u.`user_ip_loged` = :ip, u.`user_date_loged` = :date
+                SET u.`user_ip_logged` = :ip, u.`user_date_logged` = :date
                 WHERE u.`user_id` = :user'
             )
                 ->setParameter('ip', $this->config->getRemoteAddress())
@@ -43,9 +43,9 @@ class CookieLogin extends Controller
                 ->setParameter('user', $userData['user_id'])
                 ->getResult();
 
-            $userLoged = $this->database->execute($result->params);
+            $userLogged = $this->database->execute($result->params);
 
-            if ($userLoged) {
+            if ($userLogged) {
                 $_SESSION['id'] = $userData['user_id'];
                 $_SESSION['admin'] = $userData['user_admin'];
                 $_SESSION['user'] = $userData['user_login'];
@@ -63,7 +63,7 @@ class CookieLogin extends Controller
             WHERE u.`user_login_canonical` = :loginCanonical
                 AND u.`user_password` = :password'
         )
-            ->setParameter('loginCanonical', strtolower($login))
+            ->setParameter('loginCanonical', mb_strtolower($login))
             ->setParameter('password', $password)
             ->getResult();
 

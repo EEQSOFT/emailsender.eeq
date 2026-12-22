@@ -13,8 +13,6 @@ class ImportEmailsValidator extends Error
 
     public function __construct(Token $csrfToken)
     {
-        parent::__construct();
-
         $this->csrfToken = $csrfToken;
     }
 

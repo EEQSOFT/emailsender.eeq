@@ -11,16 +11,16 @@ class Key
         $key = '';
 
         for ($i = 0; $i < 100; $i++) {
-            if (rand(0, 2) !== 0) {
-                $j = rand(0, 51);
-                $key .= substr(
+            if (mt_rand(0, 2) !== 0) {
+                $j = mt_rand(0, 51);
+                $key .= mb_substr(
                     'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz',
                     $j,
                     1
                 );
             } else {
-                $j = rand(0, 9);
-                $key .= substr(
+                $j = mt_rand(0, 9);
+                $key .= mb_substr(
                     '1234567890',
                     $j,
                     1

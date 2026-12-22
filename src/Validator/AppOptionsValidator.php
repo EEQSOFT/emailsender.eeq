@@ -13,8 +13,6 @@ class AppOptionsValidator extends Error
 
     public function __construct(Token $csrfToken)
     {
-        parent::__construct();
-
         $this->csrfToken = $csrfToken;
     }
 
@@ -26,7 +24,7 @@ class AppOptionsValidator extends Error
         string $newsletterName,
         string $token
     ): void {
-        if (strlen($adminEmail) > 100) {
+        if (mb_strlen($adminEmail) > 100) {
             $this->addError('Your email can be up to 100 characters long.');
         }
 
@@ -64,23 +62,23 @@ class AppOptionsValidator extends Error
         }
 
         if (
-            substr($unsubscribeUrl, 0, 7) !== 'http://'
-            && substr($unsubscribeUrl, 0, 8) !== 'https://'
+            mb_substr($unsubscribeUrl, 0, 7) !== 'http://'
+            && mb_substr($unsubscribeUrl, 0, 8) !== 'https://'
         ) {
             $this->addError('Your unsubscribe url must start with: http://');
         }
 
-        if (strlen($unsubscribeUrl) > 100) {
+        if (mb_strlen($unsubscribeUrl) > 100) {
             $this->addError(
                 'Your unsubscribe url can be up to 100 characters long.'
             );
         }
 
-        if (strlen($newsletterName) < 1) {
+        if (mb_strlen($newsletterName) < 1) {
             $this->addError(
                 'Your newsletter name can be at least 1 character long.'
             );
-        } elseif (strlen($newsletterName) > 100) {
+        } elseif (mb_strlen($newsletterName) > 100) {
             $this->addError(
                 'Your newsletter name can be up to 100 characters long.'
             );

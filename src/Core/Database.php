@@ -12,8 +12,8 @@ class Database
     protected string $dbPassword;
     protected string $dbDatabase;
     protected string $dbNames;
-    protected $pdo;
-    protected $stmt;
+    protected ?\PDO $pdo = null;
+    protected \PDOStatement|false|null $stmt = null;
 
     public function __construct()
     {
@@ -25,29 +25,30 @@ class Database
         $this->dbPassword = $database['db_password'];
         $this->dbDatabase = $database['db_database'];
         $this->dbNames = $database['db_names'];
-        $this->pdo = null;
-        $this->stmt = null;
     }
 
     public function connect(): void
     {
         try {
             $this->pdo = new \PDO(
-                'mysql:host=' . $this->dbHost . ':'
-                    . $this->dbPort . ';charset=' . $this->dbNames . ';'
-                    . 'dbname=' . $this->dbDatabase,
+                'mysql:host=' . $this->dbHost
+                    . ';port=' . $this->dbPort
+                    . ';charset=' . $this->dbNames
+                    . ';dbname=' . $this->dbDatabase,
                 $this->dbUser,
-                $this->dbPassword
+                $this->dbPassword,
+                array(
+                    \PDO::ATTR_EMULATE_PREPARES => false,
+                    \PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION,
+                    \PDO::ATTR_DEFAULT_FETCH_MODE => \PDO::FETCH_ASSOC
+                )
             );
         } catch (\PDOException $e) {
             die('Could not connect to the database');
         }
-
-        $this->pdo->setAttribute(\PDO::ATTR_EMULATE_PREPARES, false);
-        $this->pdo->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_EXCEPTION);
     }
 
-    public function prepare(string $query)
+    public function prepare(string $query): \PDOStatement|false
     {
         $this->stmt = $this->pdo->prepare($query);
 

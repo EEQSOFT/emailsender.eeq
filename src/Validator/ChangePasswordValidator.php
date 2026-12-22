@@ -13,8 +13,6 @@ class ChangePasswordValidator extends Error
 
     public function __construct(Token $csrfToken)
     {
-        parent::__construct();
-
         $this->csrfToken = $csrfToken;
     }
 
@@ -23,11 +21,11 @@ class ChangePasswordValidator extends Error
         string $repeatPassword,
         string $token
     ): void {
-        if (strlen($newPassword) < 8 || strlen($repeatPassword) < 8) {
+        if (mb_strlen($newPassword) < 8 || mb_strlen($repeatPassword) < 8) {
             $this->addError(
                 'Your password can be at least 8 characters long.'
             );
-        } elseif (strlen($newPassword) > 30 || strlen($repeatPassword) > 30) {
+        } elseif (mb_strlen($newPassword) > 30 || mb_strlen($repeatPassword) > 30) {
             $this->addError('Your password can be up to 30 characters long.');
         }
 

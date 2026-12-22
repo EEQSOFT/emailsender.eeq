@@ -11,16 +11,16 @@ class Token
         $token = '';
 
         for ($i = 0; $i < 100; $i++) {
-            if (rand(0, 2) !== 0) {
-                $j = rand(0, 51);
-                $token .= substr(
+            if (mt_rand(0, 2) !== 0) {
+                $j = mt_rand(0, 51);
+                $token .= mb_substr(
                     'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz',
                     $j,
                     1
                 );
             } else {
-                $j = rand(0, 23);
-                $token .= substr(
+                $j = mt_rand(0, 23);
+                $token .= mb_substr(
                     '1234567890!@#$%^*()[]{}?',
                     $j,
                     1

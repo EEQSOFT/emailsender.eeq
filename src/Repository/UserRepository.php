@@ -14,7 +14,7 @@ class UserRepository extends Repository
             'SELECT u.`user_id` FROM `user` u
             WHERE u.`user_login_canonical` = :loginCanonical'
         )
-            ->setParameter('loginCanonical', strtolower($login))
+            ->setParameter('loginCanonical', mb_strtolower($login))
             ->getResult();
 
         $this->database->execute($result->params);
@@ -32,7 +32,7 @@ class UserRepository extends Repository
             'SELECT u.`user_id` FROM `user` u
             WHERE u.`user_email_canonical` = :emailCanonical'
         )
-            ->setParameter('emailCanonical', strtolower($email))
+            ->setParameter('emailCanonical', mb_strtolower($email))
             ->getResult();
 
         $this->database->execute($result->params);
@@ -79,9 +79,9 @@ class UserRepository extends Repository
             )'
         )
             ->setParameter('login', $login)
-            ->setParameter('loginCanonical', strtolower($login))
+            ->setParameter('loginCanonical', mb_strtolower($login))
             ->setParameter('email', $email)
-            ->setParameter('emailCanonical', strtolower($email))
+            ->setParameter('emailCanonical', mb_strtolower($email))
             ->setParameter(
                 'password',
                 password_hash($password, PASSWORD_DEFAULT)
@@ -131,9 +131,9 @@ class UserRepository extends Repository
         )
             ->setParameter('admin', (int) $admin)
             ->setParameter('login', $login)
-            ->setParameter('loginCanonical', strtolower($login))
+            ->setParameter('loginCanonical', mb_strtolower($login))
             ->setParameter('email', $email)
-            ->setParameter('emailCanonical', strtolower($email))
+            ->setParameter('emailCanonical', mb_strtolower($email))
             ->setParameter(
                 'password',
                 password_hash($password, PASSWORD_DEFAULT)
@@ -160,11 +160,11 @@ class UserRepository extends Repository
         return $this->database->execute($result->params);
     }
 
-    public function setUserLoged(int $user, string $ip, string $date): bool
+    public function setUserLogged(int $user, string $ip, string $date): bool
     {
         $result = $this->manager->prepare(
             'UPDATE `user` u
-            SET u.`user_ip_loged` = :ip, u.`user_date_loged` = :date
+            SET u.`user_ip_logged` = :ip, u.`user_date_logged` = :date
             WHERE u.`user_id` = :user'
         )
             ->setParameter('ip', $ip)
@@ -209,7 +209,7 @@ class UserRepository extends Repository
             'SELECT u.`user_id`, u.`user_active`, u.`user_key` FROM `user` u
             WHERE u.`user_login_canonical` = :loginCanonical'
         )
-            ->setParameter('loginCanonical', strtolower($login))
+            ->setParameter('loginCanonical', mb_strtolower($login))
             ->getResult();
 
         $this->database->execute($result->params);
@@ -234,8 +234,8 @@ class UserRepository extends Repository
             WHERE u.`user_login_canonical` = :loginCanonical
                 OR u.`user_email_canonical` = :emailCanonical'
         )
-            ->setParameter('loginCanonical', strtolower($login))
-            ->setParameter('emailCanonical', strtolower($login))
+            ->setParameter('loginCanonical', mb_strtolower($login))
+            ->setParameter('emailCanonical', mb_strtolower($login))
             ->getResult();
 
         $this->database->execute($result->params);
@@ -263,8 +263,8 @@ class UserRepository extends Repository
             WHERE u.`user_login_canonical` = :loginCanonical
                 OR u.`user_email_canonical` = :emailCanonical'
         )
-            ->setParameter('loginCanonical', strtolower($login))
-            ->setParameter('emailCanonical', strtolower($login))
+            ->setParameter('loginCanonical', mb_strtolower($login))
+            ->setParameter('emailCanonical', mb_strtolower($login))
             ->getResult();
 
         $this->database->execute($result->params);
@@ -288,7 +288,7 @@ class UserRepository extends Repository
                 u.`user_email`, u.`user_key` FROM `user` u
             WHERE u.`user_login_canonical` = :loginCanonical'
         )
-            ->setParameter('loginCanonical', strtolower($login))
+            ->setParameter('loginCanonical', mb_strtolower($login))
             ->getResult();
 
         $this->database->execute($result->params);
