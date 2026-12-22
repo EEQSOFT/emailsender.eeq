@@ -16,7 +16,7 @@ class EmailRepository extends Repository
                 AND e.`email_email_canonical` = :emailCanonical'
         )
             ->setParameter('list', $list)
-            ->setParameter('emailCanonical', strtolower($email))
+            ->setParameter('emailCanonical', mb_strtolower($email))
             ->getResult();
 
         $this->database->execute($result->params);
@@ -55,7 +55,7 @@ class EmailRepository extends Repository
         )
             ->setParameter('list', $list)
             ->setParameter('name', $name)
-            ->setParameter('emailCanonical', strtolower($email))
+            ->setParameter('emailCanonical', mb_strtolower($email))
             ->setParameter('email', $email)
             ->setParameter('ip', $ip)
             ->setParameter('date', $date)
@@ -164,7 +164,7 @@ class EmailRepository extends Repository
             ORDER BY e.`email_id` DESC LIMIT :start, :limit'
         )
             ->setParameter('list', $list)
-            ->setParameter('emailCanonical', strtolower($email))
+            ->setParameter('emailCanonical', mb_strtolower($email))
             ->setParameter('start', ($level - 1) * $listLimit)
             ->setParameter('limit', $listLimit)
             ->getResult();
@@ -189,7 +189,7 @@ class EmailRepository extends Repository
             WHERE e.`list_id` = :list' . $whereEmailCanonical
         )
             ->setParameter('list', $list)
-            ->setParameter('emailCanonical', strtolower($email))
+            ->setParameter('emailCanonical', mb_strtolower($email))
             ->getResult();
 
         $this->database->execute($result->params);

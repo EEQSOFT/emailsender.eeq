@@ -74,7 +74,7 @@ class LogInUserService
                         );
                     }
 
-                    $ur->setUserLoged(
+                    $ur->setUserLogged(
                         $loginUserData['user_id'],
                         $this->config->getRemoteAddress(),
                         $this->config->getDateTimeNow()

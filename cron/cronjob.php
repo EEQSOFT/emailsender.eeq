@@ -16,7 +16,7 @@ $mail = new Email();
 
 $options = require(OPTIONS_FILE);
 
-$db->dbConnect();
+$db->connect();
 
 $er = $rm->getRepository(EmailRepository::class);
 $tr = $rm->getRepository(TextRepository::class);

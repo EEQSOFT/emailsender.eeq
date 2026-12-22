@@ -10,15 +10,13 @@ class Prepare
 {
     protected Database $database;
     protected string $query;
-    public array $params;
-    public $stmt;
+    public array $params = array();
+    public \PDOStatement|false|null $stmt = null;
 
     public function __construct(Database $database, string $query)
     {
         $this->database = $database;
         $this->query = $query;
-        $this->params = array();
-        $this->stmt = null;
     }
 
     public function setParameter(string $search, $replace): self

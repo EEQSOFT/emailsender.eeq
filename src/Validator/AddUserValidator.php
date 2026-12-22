@@ -15,8 +15,6 @@ class AddUserValidator extends Error
 
     public function __construct(Token $csrfToken, Manager $rm)
     {
-        parent::__construct();
-
         $this->csrfToken = $csrfToken;
         $this->rm = $rm;
     }
@@ -35,9 +33,9 @@ class AddUserValidator extends Error
             $this->addError('An account with the given login already exists.');
         }
 
-        if (strlen($login) < 3) {
+        if (mb_strlen($login) < 3) {
             $this->addError('Your login can be at least 3 characters long.');
-        } elseif (strlen($login) > 20) {
+        } elseif (mb_strlen($login) > 20) {
             $this->addError('Your login can be up to 20 characters long.');
         }
 
@@ -51,7 +49,7 @@ class AddUserValidator extends Error
             $this->addError('An account with the given email already exists.');
         }
 
-        if (strlen($email) > 100 || strlen($repeatEmail) > 100) {
+        if (mb_strlen($email) > 100 || mb_strlen($repeatEmail) > 100) {
             $this->addError('Your email can be up to 100 characters long.');
         }
 
@@ -79,11 +77,11 @@ class AddUserValidator extends Error
             $this->addError('This email and the repeated email do not match.');
         }
 
-        if (strlen($password) < 8 || strlen($repeatPassword) < 8) {
+        if (mb_strlen($password) < 8 || mb_strlen($repeatPassword) < 8) {
             $this->addError(
                 'Your password can be at least 8 characters long.'
             );
-        } elseif (strlen($password) > 30 || strlen($repeatPassword) > 30) {
+        } elseif (mb_strlen($password) > 30 || mb_strlen($repeatPassword) > 30) {
             $this->addError('Your password can be up to 30 characters long.');
         }
 

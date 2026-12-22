@@ -3,10 +3,10 @@ ErrorDocument 404 /error.php?code=404
 ErrorDocument 500 /error.php?code=500
 
 DirectoryIndex index.html index.php /error.php?code=403
-AddHandler application/x-httpd-ea-php82 .php
+AddHandler application/x-httpd-ea-php86 .php
 
 # php_flag register_globals off
-# php_value default_charset utf-8
+# php_value default_charset UTF-8
 # php_value date.timezone UTC
 # php_value max_execution_time 180
 # php_value memory_limit 1024M

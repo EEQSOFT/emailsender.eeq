@@ -10,6 +10,12 @@ class Controller
 {
     protected Database $database;
     protected Manager $manager;
+    private array $redirects;
+
+    public function __construct()
+    {
+        $this->redirects = require(REDIRECTS_FILE);
+    }
 
     public function setManager(): void
     {
@@ -30,23 +36,10 @@ class Controller
 
     public function redirectToRoute(string $route): array
     {
-        switch ($route) {
-            case 'main_page':
-                $path = '/';
-
-                break;
-            case 'login_page':
-                $path = '/log-in';
-
-                break;
-            case 'logout_page':
-                $path = '/log-out';
-
-                break;
-            default:
-                $path = '/';
-
-                break;
+        if (isset($this->redirects[$route])) {
+            $path = $this->redirects[$route];
+        } else {
+            $path = '/';
         }
 
         return array('redirection' => true, 'path' => $path);

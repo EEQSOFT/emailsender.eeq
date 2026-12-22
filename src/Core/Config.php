@@ -13,6 +13,8 @@ class Config
     protected string $serverEmail;
     protected string $adminEmail;
     protected string $remoteAddress;
+    protected string $phpAuthUser;
+    protected string $phpAuthPassword;
     protected string $dateTimeNow;
     protected string $appVersion;
 
@@ -28,6 +30,8 @@ class Config
         $this->serverEmail = 'contact@' . $this->serverDomain;
         $this->adminEmail = $options['admin_email'] ?? $this->serverEmail;
         $this->remoteAddress = $_SERVER['REMOTE_ADDR'];
+        $this->phpAuthUser = $_SERVER['PHP_AUTH_USER'] ?? '';
+        $this->phpAuthPassword = $_SERVER['PHP_AUTH_PW'] ?? '';
         $this->dateTimeNow = date('Y-m-d H:i:s');
         $this->appVersion = $options['version'];
     }
@@ -65,6 +69,16 @@ class Config
     public function getRemoteAddress(): string
     {
         return $this->remoteAddress;
+    }
+
+    public function getPhpAuthUser(): string
+    {
+        return $this->phpAuthUser;
+    }
+
+    public function getPhpAuthPassword(): string
+    {
+        return $this->phpAuthPassword;
     }
 
     public function getDateTimeNow(): string

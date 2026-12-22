@@ -19,10 +19,10 @@ class Email
 
         return mail(
             $emailTo,
-            '=?utf-8?B?' . base64_encode($subject) . '?=',
+            '=?UTF-8?B?' . base64_encode($subject) . '?=',
             $message,
             'From: ' . $emailFrom . "\r\n" . 'Content-Transfer-Encoding: 8bit'
-                . "\r\n" . 'Content-Type: text/plain; charset=utf-8'
+                . "\r\n" . 'Content-Type: text/plain; charset=UTF-8'
         );
     }
 }
