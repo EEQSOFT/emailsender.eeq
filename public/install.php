@@ -21,11 +21,7 @@ setcookie('cookie_login', '', 0, '/', $config->getServerName());
 
 session_destroy();
 
-if (
-    !chown(OPTIONS_FILE, 'www-data')
-    || !chgrp(OPTIONS_FILE, 'www-data')
-    || !chmod(OPTIONS_FILE, octdec('644'))
-) {
+if (!chmod(OPTIONS_FILE, octdec('644'))) {
 ?>
     <link rel="stylesheet" href="<?= $config->getUrl() ?>/css/bootstrap.min.css" />
 
